@@ -1,0 +1,6 @@
+insert into cards (id, number, expiration, currency_code, balance, version) values ('00000000-0000-0000-0000-000000000001', '5000000000000001', '2030-01-01', 'PLN', 30.00, 0);
+insert into cards (id, number, expiration, currency_code, balance, version) values ('00000000-0000-0000-0000-000000000002', '5000000000000002', '2030-01-01', 'PLN', 30.00, 0);
+insert into cards (id, number, expiration, currency_code, balance, version) values ('00000000-0000-0000-0000-000000000003', '5000000000000003', '2030-01-01', 'PLN', 30.00, 0);
+insert into transactions (id, card_id, registered_at, amount, currency_code, type) values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', timestamp with time zone '2029-01-01 10:00:00+01:00', 30.00, 'PLN', 'INFLOW');
+insert into transactions (id, card_id, registered_at, amount, currency_code, type) values ('10000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000002', timestamp with time zone '2029-01-01 10:00:00+01:00', 30.00, 'PLN', 'INFLOW');
+insert into transactions (id, card_id, registered_at, amount, currency_code, type) values ('10000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000003', timestamp with time zone '2029-01-01 10:00:00+01:00', 30.00, 'PLN', 'INFLOW');

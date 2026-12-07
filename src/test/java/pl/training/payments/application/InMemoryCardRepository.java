@@ -5,13 +5,13 @@ import pl.training.common.ResultPage;
 import pl.training.payments.domain.Card;
 import pl.training.payments.domain.CardNumber;
 
+import java.util.Comparator;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 // Fake portu wyjściowego - test warstwy aplikacji nie zależy od adapterów
-final class InMemoryCardRepository implements CardRepository {
+public final class InMemoryCardRepository implements CardRepository {
 
     private final Map<CardNumber, Card> cards = new HashMap<>();
 
@@ -22,7 +22,13 @@ final class InMemoryCardRepository implements CardRepository {
 
     @Override
     public ResultPage<Card> findAll(final PageSpec pageSpec) {
-        return new ResultPage<>(List.copyOf(cards.values()), pageSpec, 1);
+        var content = cards.values().stream()
+                .sorted(Comparator.comparing(card -> card.getNumber().value()))
+                .skip((long) pageSpec.index() * pageSpec.size())
+                .limit(pageSpec.size())
+                .toList();
+        var totalPages = (int) Math.ceil((double) cards.size() / pageSpec.size());
+        return new ResultPage<>(content, pageSpec, totalPages);
     }
 
     @Override

@@ -31,6 +31,11 @@ class SseTransactionBroadcaster {
         emitter.onCompletion(() -> emitters.remove(emitter));
         emitter.onTimeout(emitter::complete);
         emitter.onError(error -> emitters.remove(emitter));
+        try {
+            emitter.send(SseEmitter.event().comment("connected"));
+        } catch (IOException exception) {
+            emitters.remove(emitter);
+        }
         return emitter;
     }
 
