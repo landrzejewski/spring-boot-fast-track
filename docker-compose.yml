@@ -19,15 +19,34 @@ services:
       - MONGO_INITDB_DATABASE=payments
 #    volumes:
 #      - ./data/mongo:/data/db
-  keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2
-    command:
-      - start-dev
-      - --import-realm
-    ports:
-      - "8100:8080"
+  openldap:
+    image: osixia/openldap:2.6.15
+    hostname: ldap.example.org
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      OPENLDAP_BOOTSTRAP_ORGANIZATION: "Demo"
+      OPENLDAP_BOOTSTRAP_SUFFIX: "dc=example,dc=org"
+      OPENLDAP_BOOTSTRAP_DATA_ROOT_PASSWORD_HASHED: "{SSHA}iGZHNf2Eykorh2IndRRws9oePyTWxPoE"
     volumes:
-      - ./keycloak:/opt/keycloak/data/import:ro
+      - ./ldif:/container/services/openldap-bootstrap/assets/ldif/data/custom:ro
+      - ldap-data:/var/lib/openldap/openldap-data
+      - ldap-config:/etc/openldap/slapd.d
+    ports:
+      - "389:3890"
+    healthcheck:
+      test: ["CMD-SHELL", "ldapsearch -x -H ldap://localhost:3890 -b dc=example,dc=org -D cn=admin,dc=example,dc=org -w admin >/dev/null"]
+      interval: 5s
+      retries: 10
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    environment:
+      PHPLDAPADMIN_LDAP_HOSTS: "#PYTHON2BASH:[{'openldap': [{'server': [{'port': 3890}]}]}]"
+      PHPLDAPADMIN_HTTPS: "false"
+    ports:
+      - "8081:80"
+    depends_on:
+      openldap:
+        condition: service_healthy
+
+volumes:
+  ldap-data:
+  ldap-config:

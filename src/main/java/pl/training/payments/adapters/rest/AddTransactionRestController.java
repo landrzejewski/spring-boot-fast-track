@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,6 +32,7 @@ class AddTransactionRestController {
     @ApiResponse(responseCode = "201", description = "Transakcja zarejestrowana")
     @ApiResponse(responseCode = "404", description = "Karta nie istnieje")
     @ApiResponse(responseCode = "422", description = "Transakcja odrzucona przez domenę (np. brak środków)")
+    @PreAuthorize("hasRole('DEVELOPERS')")
     @PostMapping("api/cards/{number:\\d{16,19}}/transactions")
     ResponseEntity<TransactionIdResponse> addTransaction(@PathVariable final CardNumber number,
                                                          @Validated(Extended.class) @RequestBody final AddTransactionRequest request) {

@@ -15,31 +15,6 @@ spring:
   docker:
     compose:
       enabled: false
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8100/realms/training
-      client:
-        registration:
-          keycloak:
-            client-id: training-client
-            client-authentication-method: none
-            authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-            scope:
-              - openid
-              - profile
-#          github:
-#            client-id: ${GITHUB_CLIENT_ID}
-#            client-secret: ${GITHUB_CLIENT_SECRET}
-        provider:
-          keycloak:
-            authorization-uri: http://localhost:8100/realms/training/protocol/openid-connect/auth
-            token-uri: http://localhost:8100/realms/training/protocol/openid-connect/token
-            jwk-set-uri: http://localhost:8100/realms/training/protocol/openid-connect/certs
-            user-info-uri: http://localhost:8100/realms/training/protocol/openid-connect/userinfo
-            user-name-attribute: preferred_username
 #  security:
 #    user:
 #      name: user
@@ -82,6 +57,12 @@ logging:
     org.springframework: info
 payments:
   card-number-length: 16
+  security:
+    ldap:
+      url: ${LDAP_URL:ldap://localhost:389}
+      base: dc=example,dc=org
+      manager-dn: cn=admin,dc=example,dc=org
+      manager-password: admin
 ---
 spring:
   config:

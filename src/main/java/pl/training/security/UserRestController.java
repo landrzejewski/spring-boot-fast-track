@@ -1,7 +1,8 @@
 package pl.training.security;
 
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.ldap.userdetails.LdapUserDetails;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,14 +15,14 @@ import java.util.stream.Collectors;
 public class UserRestController {
 
     @GetMapping
-    public UserResponse getCurrentUser(final Authentication authentication) {
-        var authorities = authentication.getAuthorities().stream()
+    public UserResponse getCurrentUser(@AuthenticationPrincipal final LdapUserDetails user) {
+        var authorities = user.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.toSet());
-        return new UserResponse(authentication.getName(), authentication.getClass().getSimpleName(), authorities);
+        return new UserResponse(user.getUsername(), user.getDn(), authorities);
     }
 
-    public record UserResponse(String name, String authenticationType, Set<String> authorities) {
+    public record UserResponse(String username, String dn, Set<String> authorities) {
     }
 
 }

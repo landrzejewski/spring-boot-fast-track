@@ -33,7 +33,7 @@ class AddCardRestController {
     // @PostAuthorize("returnObject.statusCode.value() == 201")
     // @Secured("ROLE_MANAGER")
     // @RolesAllowed("MANAGER")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMINS')")
     @PostMapping("api/cards")
     ResponseEntity<CardNumberResponse> addCard(@Valid @RequestBody final AddCardRequest request) {
         var cardNumber = addCardUseCase.handle(mapper.toCommand(request));

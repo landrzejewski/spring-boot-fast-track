@@ -1,28 +1,6 @@
-### Token (jan / 123 - ROLE_ADMIN)
-POST http://localhost:8100/realms/training/protocol/openid-connect/token
-Content-Type: application/x-www-form-urlencoded
-
-client_id=training-client&grant_type=password&username=jan&password=123
-
-> {%
-    client.global.set('token', response.body.access_token);
-    client.global.set('refreshToken', response.body.refresh_token);
-%}
-
-### Odświeżenie tokenu
-POST http://localhost:8100/realms/training/protocol/openid-connect/token
-Content-Type: application/x-www-form-urlencoded
-
-client_id=training-client&grant_type=refresh_token&refresh_token={{refreshToken}}
-
-> {%
-    client.global.set('token', response.body.access_token);
-    client.global.set('refreshToken', response.body.refresh_token);
-%}
-
-### Nowa karta
+### Nowa karta (ala / ala123 - ROLE_ADMINS)
 POST http://localhost:8080/api/cards
-Authorization: Bearer {{token}}
+Authorization: Basic YWxhOmFsYTEyMw==
 Content-Type: application/json
 
 {
@@ -33,9 +11,18 @@ Content-Type: application/json
     client.global.set('number', response.body.number);
 %}
 
-### Wpłata
+### Nowa karta (jan / jan123 - bez ROLE_ADMINS) -> 403
+POST http://localhost:8080/api/cards
+Authorization: Basic amFuOmphbjEyMw==
+Content-Type: application/json
+
+{
+  "currencyCode": "PLN"
+}
+
+### Wpłata (jan - ROLE_DEVELOPERS)
 POST http://localhost:8080/api/cards/{{number}}/transactions
-Authorization: Bearer {{token}}
+Authorization: Basic amFuOmphbjEyMw==
 Content-Type: application/json
 
 {
@@ -46,7 +33,7 @@ Content-Type: application/json
 
 ### Płatność
 POST http://localhost:8080/api/cards/{{number}}/transactions
-Authorization: Bearer {{token}}
+Authorization: Basic amFuOmphbjEyMw==
 Content-Type: application/json
 
 {
@@ -55,74 +42,18 @@ Content-Type: application/json
   "currencyCode": "PLN"
 }
 
-### Brak środków -> 422 (Problem Details)
-POST http://localhost:8080/api/cards/{{number}}/transactions
-Authorization: Bearer {{token}}
-Content-Type: application/json
-Accept-Language: pl
-
-{
-  "type": "OUT",
-  "amount": 5000,
-  "currencyCode": "PLN"
-}
-
-### Błąd walidacji -> 400
-POST http://localhost:8080/api/cards/{{number}}/transactions
-Authorization: Bearer {{token}}
-Content-Type: application/json
-Accept-Language: pl
-
-{
-  "type": "OUT",
-  "amount": 20000,
-  "currencyCode": "pln"
-}
-
-### Karta (API 1.0)
+### Karta
 GET http://localhost:8080/api/cards/{{number}}
-Authorization: Bearer {{token}}
-
-### Karta (API 2.0)
-GET http://localhost:8080/api/cards/{{number}}
-Authorization: Bearer {{token}}
-API-Version: 2.0
-
-### Saldo w EUR (kursy NBP)
-GET http://localhost:8080/api/cards/{{number}}/balance?currency=EUR
-Authorization: Bearer {{token}}
+Authorization: Basic amFuOmphbjEyMw==
 
 ### Lista kart
 GET http://localhost:8080/api/cards?pageIndex=0&pageSize=10
-Authorization: Bearer {{token}}
-X-Correlation-Id: demo-request-1
+Authorization: Basic amFuOmphbjEyMw==
 
-### Strumień transakcji (Server-Sent Events)
-GET http://localhost:8080/api/cards/transactions/stream
-Authorization: Bearer {{token}}
-
-### Actuator
-GET http://localhost:8080/actuator/info
-
-### Zalogowany użytkownik
+### Zalogowany użytkownik (DN i role z LDAP)
 GET http://localhost:8080/api/users/me
-Authorization: Bearer {{token}}
+Authorization: Basic YWxhOmFsYTEyMw==
 
-### Token (ala / 123 - ROLE_USER)
-POST http://localhost:8100/realms/training/protocol/openid-connect/token
-Content-Type: application/x-www-form-urlencoded
-
-client_id=training-client&grant_type=password&username=ala&password=123
-
-> {%
-    client.global.set('tokenAla', response.body.access_token);
-%}
-
-### Brak uprawnień (ROLE_USER) -> 403
-POST http://localhost:8080/api/cards
-Authorization: Bearer {{tokenAla}}
-Content-Type: application/json
-
-{
-  "currencyCode": "PLN"
-}
+### Actuator (tylko ROLE_ADMINS)
+GET http://localhost:8080/actuator/mappings
+Authorization: Basic YWxhOmFsYTEyMw==

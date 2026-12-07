@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // Test przekrojowy: REST -> use case -> domena -> adapter in-memory
 @SpringBootTest
 @AutoConfigureMockMvc
-@WithMockUser(roles = "ADMIN")
+@WithMockUser(roles = {"ADMINS", "DEVELOPERS"})
 class PaymentsRestApiTest {
 
     @Autowired
