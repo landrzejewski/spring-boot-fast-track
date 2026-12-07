@@ -1,9 +1,10 @@
 package pl.training.payments.application;
 
-import pl.training.common.annotations.Cacheable;
+import pl.training.common.annotations.Atomic;
 import pl.training.common.annotations.MinLength;
 import pl.training.payments.domain.CardNumber;
 
+@Atomic(readOnly = true)
 public class GetCardService implements GetCardUseCase {
 
     private final CardRepository cardRepository;
@@ -12,7 +13,6 @@ public class GetCardService implements GetCardUseCase {
         this.cardRepository = cardRepository;
     }
 
-    @Cacheable(value = "cards", size = 10)
     @Override
     public CardView handle(final CardNumber cardNumber) {
         return cardRepository.findByNumber(cardNumber)

@@ -1,6 +1,8 @@
 package pl.training.payments.application;
 
+import pl.training.common.annotations.Atomic;
 import pl.training.common.annotations.Loggable;
+import pl.training.common.annotations.Retry;
 import pl.training.common.annotations.Timer;
 import pl.training.payments.domain.Card;
 import pl.training.payments.domain.Transaction;
@@ -20,7 +22,10 @@ public class AddTransactionService implements AddTransactionUseCase {
         this.cardRepository = cardRepository;
     }
 
+    // konflikt współbieżnej modyfikacji karty -> ponów cały use case w nowej transakcji
     @Loggable
+    @Retry(on = CardModifiedConcurrentlyException.class)
+    @Atomic
     @Timer
     @Override
     public TransactionId handle(final AddTransactionCommand command) {

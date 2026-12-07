@@ -1,9 +1,11 @@
 package pl.training.payments.application;
 
+import pl.training.common.annotations.Atomic;
 import pl.training.payments.domain.Card;
 import pl.training.payments.domain.CardId;
 import pl.training.payments.domain.CardNumber;
 
+@Atomic
 public class AddCardService implements AddCardUseCase {
 
     private static final int CARD_VALIDITY_IN_YEARS = 1;

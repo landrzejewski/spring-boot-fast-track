@@ -3,8 +3,59 @@ spring:
     name: payments
 #  profiles:
 #    active: dev
+  datasource:
+    url: jdbc:h2:mem:payments
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 20
+  docker:
+    compose:
+      enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.mongodb.autoconfigure.MongoAutoConfiguration
+      - org.springframework.boot.data.mongodb.autoconfigure.DataMongoAutoConfiguration
+      - org.springframework.boot.data.mongodb.autoconfigure.DataMongoRepositoriesAutoConfiguration
 logging:
   level:
     org.springframework: info
 payments:
   card-number-length: 16
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payments
+    username: admin
+    password: admin
+    hikari:
+      maximum-pool-size: 6
+  docker:
+    compose:
+      enabled: true
+---
+spring:
+  config:
+    activate:
+      on-profile: mongo
+  mongodb:
+    host: localhost
+    port: 27017
+    username: admin
+    password: admin
+    database: payments
+    authentication-database: admin
+  data:
+    mongodb:
+      auto-index-creation: true
+  autoconfigure:
+    exclude: ""
+  docker:
+    compose:
+      enabled: true

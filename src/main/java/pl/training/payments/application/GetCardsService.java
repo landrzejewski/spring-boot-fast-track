@@ -1,8 +1,10 @@
 package pl.training.payments.application;
 
+import pl.training.common.annotations.Atomic;
 import pl.training.common.PageSpec;
 import pl.training.common.ResultPage;
 
+@Atomic(readOnly = true)
 public class GetCardsService implements GetCardsUseCase {
 
     private final CardRepository cardRepository;

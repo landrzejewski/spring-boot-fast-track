@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import pl.training.common.PageSpec;
 import pl.training.common.annotations.Adapter;
 import pl.training.payments.application.*;
@@ -19,6 +20,7 @@ import static pl.training.payments.domain.TransactionType.INFLOW;
 import static pl.training.payments.domain.TransactionType.PAYMENT;
 
 @Adapter
+@Order(1)
 class DemoRunner implements ApplicationRunner {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DemoRunner.class);
@@ -56,7 +58,6 @@ class DemoRunner implements ApplicationRunner {
             LOGGER.info("Rejected: {}", exception.getMessage());
         }
         LOGGER.info("{}", getCards.handle(new PageSpec(0, 10)));
-        LOGGER.info("{}", getCard.handle(cardNumber));
         LOGGER.info("{}", getCard.handle(cardNumber));
         try {
             getCard.handle("123");
