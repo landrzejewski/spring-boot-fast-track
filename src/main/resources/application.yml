@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: payments
+logging:
+  level:
+    org.springframework: info
+payments:
+  card-number-length: 16

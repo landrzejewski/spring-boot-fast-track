@@ -1,10 +1,12 @@
 package pl.training.payments.adapters;
 
+import pl.training.common.annotations.Adapter;
 import pl.training.payments.application.TransactionAdded;
 import pl.training.payments.application.TransactionEventPublisher;
 
 import java.util.logging.Logger;
 
+@Adapter
 public class ConsoleTransactionEventPublisher implements TransactionEventPublisher {
 
     private static final Logger LOGGER = Logger.getLogger(ConsoleTransactionEventPublisher.class.getName());

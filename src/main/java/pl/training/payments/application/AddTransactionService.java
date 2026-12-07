@@ -1,10 +1,12 @@
 package pl.training.payments.application;
 
+import org.springframework.stereotype.Service;
 import pl.training.payments.domain.Card;
 import pl.training.payments.domain.Transaction;
 import pl.training.payments.domain.TransactionId;
 import pl.training.payments.domain.TransactionRegistered;
 
+@Service
 public class AddTransactionService implements AddTransactionUseCase {
 
     private final DateTimeProvider dateTimeProvider;
