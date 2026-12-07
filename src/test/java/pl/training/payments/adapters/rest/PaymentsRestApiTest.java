@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -13,8 +14,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 // Test przekrojowy: REST -> use case -> domena -> adapter in-memory
-@SpringBootTest
+@SpringBootTest(properties = {"payments.security.working-hours.from=0", "payments.security.working-hours.to=24"})
 @AutoConfigureMockMvc
+@WithMockUser(roles = "ADMIN")
 class PaymentsRestApiTest {
 
     @Autowired

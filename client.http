@@ -1,5 +1,6 @@
-### Nowa karta
+### Nowa karta (Basic: jan / 123)
 POST http://localhost:8080/api/cards
+Authorization: Basic amFuOjEyMw==
 Content-Type: application/json
 
 {
@@ -12,6 +13,7 @@ Content-Type: application/json
 
 ### Wpłata
 POST http://localhost:8080/api/cards/{{number}}/transactions
+Authorization: Basic amFuOjEyMw==
 Content-Type: application/json
 
 {
@@ -22,6 +24,7 @@ Content-Type: application/json
 
 ### Płatność
 POST http://localhost:8080/api/cards/{{number}}/transactions
+Authorization: Basic amFuOjEyMw==
 Content-Type: application/json
 
 {
@@ -32,6 +35,7 @@ Content-Type: application/json
 
 ### Brak środków -> 422 (Problem Details)
 POST http://localhost:8080/api/cards/{{number}}/transactions
+Authorization: Basic amFuOjEyMw==
 Content-Type: application/json
 Accept-Language: pl
 
@@ -43,6 +47,7 @@ Accept-Language: pl
 
 ### Błąd walidacji -> 400
 POST http://localhost:8080/api/cards/{{number}}/transactions
+Authorization: Basic amFuOjEyMw==
 Content-Type: application/json
 Accept-Language: pl
 
@@ -52,22 +57,40 @@ Accept-Language: pl
   "currencyCode": "pln"
 }
 
-### Karta (API 1.0)
+### Karta (API 1.0, API key)
 GET http://localhost:8080/api/cards/{{number}}
+Authorization: API_KEY 00001
 
-### Karta (API 2.0)
+### Karta (API 2.0, token JWT z logów aplikacji)
 GET http://localhost:8080/api/cards/{{number}}
+Authorization: Bearer {{token}}
 API-Version: 2.0
 
 ### Saldo w EUR (kursy NBP)
 GET http://localhost:8080/api/cards/{{number}}/balance?currency=EUR
+Authorization: Basic amFuOjEyMw==
 
 ### Lista kart
 GET http://localhost:8080/api/cards?pageIndex=0&pageSize=10
+Authorization: Basic amFuOjEyMw==
 X-Correlation-Id: demo-request-1
 
 ### Strumień transakcji (Server-Sent Events)
 GET http://localhost:8080/api/cards/transactions/stream
+Authorization: Basic amFuOjEyMw==
 
 ### Actuator
 GET http://localhost:8080/actuator/info
+
+### Zalogowany użytkownik
+GET http://localhost:8080/api/users/me
+Authorization: Basic amFuOjEyMw==
+
+### Brak uprawnień (ala / 123 - ROLE_USER) -> 403
+POST http://localhost:8080/api/cards
+Authorization: Basic YWxhOjEyMw==
+Content-Type: application/json
+
+{
+  "currencyCode": "PLN"
+}

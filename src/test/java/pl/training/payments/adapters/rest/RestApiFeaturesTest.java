@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import pl.training.common.PageSpec;
@@ -25,9 +26,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@WithMockUser
 @WebMvcTest({AddCardRestController.class, AddTransactionRestController.class, GetCardRestController.class,
         GetCardsRestController.class, GetCardBalanceRestController.class})
 @Import(CardRestMapper.class)
@@ -86,7 +89,7 @@ class RestApiFeaturesTest {
 
     @Test
     void invalid_body_is_reported_with_field_errors() throws Exception {
-        mockMvc.perform(post("/api/cards").contentType(MediaType.APPLICATION_JSON).content("""
+        mockMvc.perform(post("/api/cards").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
                         {"currencyCode": "pln"}
                         """))
                 .andExpect(status().isBadRequest())
@@ -95,7 +98,7 @@ class RestApiFeaturesTest {
 
     @Test
     void custom_constraint_in_validation_group_uses_localized_message() throws Exception {
-        mockMvc.perform(post("/api/cards/" + NUMBER + "/transactions").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/cards/" + NUMBER + "/transactions").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .header("Accept-Language", "pl")
                         .content("""
                                 {"type": "IN", "amount": 20000, "currencyCode": "PLN"}
@@ -110,7 +113,7 @@ class RestApiFeaturesTest {
 
     @Test
     void base_group_constraints_are_checked_together_with_extended_group() throws Exception {
-        mockMvc.perform(post("/api/cards/" + NUMBER + "/transactions").contentType(MediaType.APPLICATION_JSON).content("""
+        mockMvc.perform(post("/api/cards/" + NUMBER + "/transactions").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
                         {"amount": 100, "currencyCode": "PLN"}
                         """))
                 .andExpect(status().isBadRequest())

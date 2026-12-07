@@ -15,6 +15,11 @@ spring:
   docker:
     compose:
       enabled: false
+#  security:
+#    user:
+#      name: user
+#      password: 123
+#      roles: ADMIN
   messages:
     basename: exceptions
     fallback-to-system-locale: false
@@ -52,6 +57,13 @@ logging:
     org.springframework: info
 payments:
   card-number-length: 16
+  security:
+    jwt:
+      secret: ${JWT_SECRET:training-jwt-secret-change-it-in-production}
+    api-keys: 00001,00002
+    working-hours:
+      from: 6
+      to: 22
 ---
 spring:
   config:

@@ -44,7 +44,7 @@ class SpringDataCardRepositoryTest {
     void schema_is_created_by_flyway_migrations() {
         var migrations = entityManager.createNativeQuery("select count(*) from \"flyway_schema_history\" where \"type\" = 'SQL' and \"success\" = true").getSingleResult();
 
-        assertThat(((Number) migrations).intValue()).isEqualTo(2);
+        assertThat(((Number) migrations).intValue()).isEqualTo(3);
     }
 
     @Test
