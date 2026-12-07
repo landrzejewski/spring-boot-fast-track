@@ -14,7 +14,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 // Test przekrojowy: REST -> use case -> domena -> adapter in-memory
-@SpringBootTest(properties = {"payments.security.working-hours.from=0", "payments.security.working-hours.to=24"})
+@SpringBootTest
 @AutoConfigureMockMvc
 @WithMockUser(roles = "ADMIN")
 class PaymentsRestApiTest {

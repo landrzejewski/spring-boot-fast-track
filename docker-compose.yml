@@ -19,3 +19,15 @@ services:
       - MONGO_INITDB_DATABASE=payments
 #    volumes:
 #      - ./data/mongo:/data/db
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command:
+      - start-dev
+      - --import-realm
+    ports:
+      - "8100:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
