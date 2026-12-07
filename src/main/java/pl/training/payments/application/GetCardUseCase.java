@@ -6,4 +6,6 @@ public interface GetCardUseCase {
 
     CardView handle(CardNumber cardNumber);
 
+    CardView handle(String cardNumber);
+
 }

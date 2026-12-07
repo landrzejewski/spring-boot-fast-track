@@ -57,6 +57,12 @@ class DemoRunner implements ApplicationRunner {
         }
         LOGGER.info("{}", getCards.handle(new PageSpec(0, 10)));
         LOGGER.info("{}", getCard.handle(cardNumber));
+        LOGGER.info("{}", getCard.handle(cardNumber));
+        try {
+            getCard.handle("123");
+        } catch (IllegalArgumentException exception) {
+            LOGGER.info("Rejected: {}", exception.getMessage());
+        }
     }
 
 }

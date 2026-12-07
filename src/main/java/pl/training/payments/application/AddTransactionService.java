@@ -1,5 +1,7 @@
 package pl.training.payments.application;
 
+import pl.training.common.annotations.Loggable;
+import pl.training.common.annotations.Timer;
 import pl.training.payments.domain.Card;
 import pl.training.payments.domain.Transaction;
 import pl.training.payments.domain.TransactionId;
@@ -18,6 +20,8 @@ public class AddTransactionService implements AddTransactionUseCase {
         this.cardRepository = cardRepository;
     }
 
+    @Loggable
+    @Timer
     @Override
     public TransactionId handle(final AddTransactionCommand command) {
         var card = findCard(command);
