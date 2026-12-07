@@ -1,10 +1,8 @@
 package pl.training.payments.application;
 
-import org.springframework.stereotype.Service;
 import pl.training.common.PageSpec;
 import pl.training.common.ResultPage;
 
-@Service
 public class GetCardsService implements GetCardsUseCase {
 
     private final CardRepository cardRepository;

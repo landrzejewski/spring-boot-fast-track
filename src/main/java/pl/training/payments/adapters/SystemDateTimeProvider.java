@@ -11,6 +11,7 @@ import java.time.ZonedDateTime;
 // @Service
 // @Repository
 // @Controller
+// @Profile("dev")
 @Adapter("timeProvider")
 public class SystemDateTimeProvider implements DateTimeProvider {
 
