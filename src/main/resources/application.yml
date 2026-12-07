@@ -15,12 +15,39 @@ spring:
   docker:
     compose:
       enabled: false
+  messages:
+    basename: exceptions
+    fallback-to-system-locale: false
+  http:
+    serviceclient:
+      nbp:
+        base-url: https://api.nbp.pl
+        connect-timeout: 2s
+        read-timeout: 5s
   autoconfigure:
     exclude:
       - org.springframework.boot.mongodb.autoconfigure.MongoAutoConfiguration
       - org.springframework.boot.data.mongodb.autoconfigure.DataMongoAutoConfiguration
       - org.springframework.boot.data.mongodb.autoconfigure.DataMongoRepositoriesAutoConfiguration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, mappings
+  endpoint:
+    health:
+      show-details: always
+  info:
+    java:
+      enabled: true
+    os:
+      enabled: true
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
 logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
   level:
     org.springframework: info
 payments:

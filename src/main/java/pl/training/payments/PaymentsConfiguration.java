@@ -42,6 +42,12 @@ public class PaymentsConfiguration {
         return new GetCardsService(cardRepository);
     }
 
+    @Bean
+    public GetCardBalanceInCurrencyUseCase getCardBalanceInCurrencyUseCase(final GetCardUseCase getCardUseCase,
+                                                                           final ExchangeRateProvider exchangeRateProvider) {
+        return new GetCardBalanceInCurrencyService(getCardUseCase, exchangeRateProvider);
+    }
+
     @Primary
     @Bean
     public CardNumberGenerator randomCardNumberGenerator(@Value("${payments.card-number-length}") final int length) {

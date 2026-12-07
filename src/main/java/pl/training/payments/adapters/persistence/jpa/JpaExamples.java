@@ -27,7 +27,7 @@ import static pl.training.payments.adapters.persistence.jpa.SearchCriteria.Match
 import static pl.training.payments.domain.TransactionType.INFLOW;
 
 @Component
-@Profile("!mongo")
+@Profile("demo & !mongo")
 @Order(2)
 class JpaExamples implements ApplicationRunner {
 

@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 
 @Component
-@Profile("!mongo")
+@Profile("demo & !mongo")
 @Order(3)
 class JdbcExamples implements ApplicationRunner {
 

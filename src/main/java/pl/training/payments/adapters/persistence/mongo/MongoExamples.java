@@ -18,7 +18,7 @@ import static org.springframework.data.mongodb.core.query.Criteria.where;
 import static org.springframework.data.mongodb.core.query.Query.query;
 
 @Component
-@Profile("mongo")
+@Profile("demo & mongo")
 @Order(2)
 class MongoExamples implements ApplicationRunner {
 

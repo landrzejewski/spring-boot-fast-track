@@ -42,6 +42,13 @@ public record Money(BigDecimal amount, Currency currency) {
         return amount.compareTo(money.amount) >= 0;
     }
 
+    public Money exchange(final BigDecimal rate, final Currency targetCurrency) {
+        if (rate == null || rate.signum() <= 0) {
+            throw new IllegalArgumentException("Exchange rate must be positive");
+        }
+        return new Money(amount.multiply(rate), targetCurrency);
+    }
+
     public boolean hasCurrency(final Currency currency) {
         return this.currency.equals(currency);
     }

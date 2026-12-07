@@ -1,0 +1,73 @@
+### Nowa karta
+POST http://localhost:8080/api/cards
+Content-Type: application/json
+
+{
+  "currencyCode": "PLN"
+}
+
+> {%
+    client.global.set('number', response.body.number);
+%}
+
+### Wpłata
+POST http://localhost:8080/api/cards/{{number}}/transactions
+Content-Type: application/json
+
+{
+  "type": "IN",
+  "amount": 2000,
+  "currencyCode": "PLN"
+}
+
+### Płatność
+POST http://localhost:8080/api/cards/{{number}}/transactions
+Content-Type: application/json
+
+{
+  "type": "OUT",
+  "amount": 100,
+  "currencyCode": "PLN"
+}
+
+### Brak środków -> 422 (Problem Details)
+POST http://localhost:8080/api/cards/{{number}}/transactions
+Content-Type: application/json
+Accept-Language: pl
+
+{
+  "type": "OUT",
+  "amount": 5000,
+  "currencyCode": "PLN"
+}
+
+### Błąd walidacji -> 400
+POST http://localhost:8080/api/cards/{{number}}/transactions
+Content-Type: application/json
+Accept-Language: pl
+
+{
+  "type": "OUT",
+  "amount": 20000,
+  "currencyCode": "pln"
+}
+
+### Karta (API 1.0)
+GET http://localhost:8080/api/cards/{{number}}
+
+### Karta (API 2.0)
+GET http://localhost:8080/api/cards/{{number}}
+API-Version: 2.0
+
+### Saldo w EUR (kursy NBP)
+GET http://localhost:8080/api/cards/{{number}}/balance?currency=EUR
+
+### Lista kart
+GET http://localhost:8080/api/cards?pageIndex=0&pageSize=10
+X-Correlation-Id: demo-request-1
+
+### Strumień transakcji (Server-Sent Events)
+GET http://localhost:8080/api/cards/transactions/stream
+
+### Actuator
+GET http://localhost:8080/actuator/info

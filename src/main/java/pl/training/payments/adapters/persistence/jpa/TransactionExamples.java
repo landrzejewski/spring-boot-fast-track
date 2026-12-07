@@ -11,7 +11,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import pl.training.payments.application.CardNumberGenerator;
 
 @Component
-@Profile("!mongo")
+@Profile("demo & !mongo")
 @Order(4)
 class TransactionExamples implements ApplicationRunner {
 

@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import pl.training.common.PageSpec;
 import pl.training.common.annotations.Adapter;
@@ -20,6 +21,7 @@ import static pl.training.payments.domain.TransactionType.INFLOW;
 import static pl.training.payments.domain.TransactionType.PAYMENT;
 
 @Adapter
+@Profile("demo")
 @Order(1)
 class DemoRunner implements ApplicationRunner {
 
